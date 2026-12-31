@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>L.O.V Bakery · Padaria artesanal no Jardim Brasil, Bauru</title>
+<meta name="description" content="Croissant, pão de fermentação natural, pizza, doces e café na L.O.V Bakery, padaria artesanal no Jardim Brasil, em Bauru. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#141210">
+<meta property="og:title" content="L.O.V Bakery · Padaria artesanal em Bauru">
+<meta property="og:description" content="Croissant, pão de fermentação natural, pizza, doces e café. Peça pelo WhatsApp.">
+<meta property="og:image" content="img/topo-croissant.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700;800&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Placa no Ferro · Parede, Ripado e Toldo: a fachada da L.O.V vira a página. Parede caiada (claro), ripado de madeira
+   (faixas), toldo preto (áreas escuras), placa de ferro com o círculo no meio (selo da nota). */
+:root{--cal:#F2EFE8;--papel:#FBFAF6;--tinta:#141210;--tinta2:#221E1A;--mad:#8A4A2A;--mad2:#6C381E;--kraft:#C9A073;--creme:#F6EBDD;--creme2:#D9CCBE;--sub:#544A42;--pad:20px;--max:1240px;--ripado:repeating-linear-gradient(90deg,transparent 0 26px,rgba(0,0,0,.2) 26px 28px,rgba(255,255,255,.05) 28px 30px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+body{font:400 17px/1.6 "Spline Sans",system-ui,sans-serif;color:var(--tinta);background:var(--cal);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:"Eczar",Georgia,serif;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--mad);color:#fff}
+:focus-visible{outline:3px solid var(--mad);outline-offset:3px}
+.escuro :focus-visible,.toldo :focus-visible,.madeira :focus-visible{outline-color:var(--kraft)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.pula{position:absolute;left:-999px;top:8px;background:var(--kraft);color:var(--tinta);padding:10px 16px;z-index:99}
+.pula:focus{left:8px}
+/* botões: retângulo de quina viva, como a placa */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:2px;background:var(--mad);color:#fff;font:600 16px/1 "Spline Sans",sans-serif;text-decoration:none;cursor:pointer}
+.bt:hover{background:var(--mad2)}
+.bt.cl{background:var(--kraft);color:var(--tinta)}
+.bt.cl:hover{background:var(--creme)}
+.bt.ln{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.bt.ln:hover{background:var(--tinta);color:var(--creme)}
+.bt svg{width:18px;height:18px;flex:none}
+/* toldo (menu) */
+.toldo{position:sticky;top:0;z-index:30;background:var(--tinta);color:var(--creme)}
+.toldo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.marca{display:flex;flex-direction:column;line-height:1;color:var(--creme);text-decoration:none;min-height:44px;justify-content:center}
+.marca b{font:700 22px/1 "Eczar",serif;letter-spacing:.09em}
+.marca small{font:500 10px/1 "Spline Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--creme2);margin-top:5px}
+.toldo nav{display:none}
+.toldo .bt{min-height:44px;padding:0 16px;font-size:15px}
+/* abertura */
+.abre{display:grid;grid-template-columns:minmax(0,1fr);background:var(--cal)}
+.abre .foto{position:relative;min-width:0}
+.abre .pic{aspect-ratio:4/4.2;overflow:hidden}
+.abre .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.selo{position:absolute;left:calc(var(--pad) + 34px);bottom:-36px;display:flex;align-items:center;height:46px;padding:0 18px 0 0;background:var(--tinta);color:var(--creme);border-radius:3px}
+.selo b{display:grid;place-items:center;width:78px;height:78px;margin:0 12px 0 -34px;border-radius:50%;background:var(--tinta);font:700 30px/1 "Eczar",serif;box-shadow:0 0 0 3px var(--cal)}
+.selo span{font:500 13px/1.25 "Spline Sans",sans-serif;letter-spacing:.02em}
+.abre .tx{min-width:0;display:flex;flex-direction:column}
+.abre .in{padding:72px var(--pad) 40px}
+.abre h1{font-size:clamp(38px,10.4vw,70px);line-height:1.02;margin-bottom:20px}
+.lede{font-size:18px;color:var(--sub);max-width:31em;margin-bottom:28px}
+.bts{display:flex;flex-wrap:wrap;gap:12px}
+.bts .bt{flex:1 1 200px}
+.base{background-color:var(--mad);background-image:var(--ripado);color:var(--creme);padding:22px var(--pad);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;font-size:15px;line-height:1.35}
+.base b{display:block;font:600 19px/1.2 "Eczar",serif;color:#fff}
+/* seções */
+section{padding:80px 0}
+h2{font-size:clamp(34px,8vw,60px);line-height:1.04;margin-bottom:18px}
+.cab{display:grid;gap:8px;margin-bottom:44px}
+.cab p{font-size:18px;color:var(--sub);max-width:34em}
+/* vitrine */
+.itens{display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+.item{min-width:0}
+.item .pic{overflow:hidden;aspect-ratio:4/5;background:#ddd5ca}
+.item .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.item:hover .pic img{transform:scale(1.03)}
+.item .info{display:grid;gap:8px;padding-top:20px}
+.item h3{font-size:clamp(28px,6vw,36px);line-height:1.05;font-weight:600}
+.item p{color:var(--sub);max-width:30em}
+.item .bt{margin-top:12px;justify-self:start}
+.i2 .pic{aspect-ratio:14/11}
+.i2 .pic img{object-position:50% 40%}
+.nota-forno{padding:28px 0 0;border-top:2px solid var(--tinta)}
+.nota-forno strong{display:block;font:600 clamp(26px,5.6vw,34px)/1.12 "Eczar",serif;margin-bottom:12px}
+.nota-forno p{color:var(--sub)}
+.i5{background:var(--tinta);color:var(--creme);display:grid;grid-template-columns:minmax(0,1fr)}
+.i5 .pic{aspect-ratio:1/1}
+.i5 .info{padding:28px var(--pad) 36px}
+.i5 p{color:var(--creme2)}
+/* frase no ripado */
+.madeira{background-color:var(--mad);background-image:var(--ripado);color:var(--creme)}
+.frase{padding:96px 0}
+.frase p{font:600 clamp(32px,7vw,64px)/1.1 "Eczar",serif;letter-spacing:-.015em;max-width:20ch}
+.frase small{display:block;margin-top:28px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--creme)}
+/* a loja */
+.escuro{background:var(--tinta);color:var(--creme)}
+.loja .g{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.loja .g>*{min-width:0}
+.loja p{color:var(--creme2);font-size:18px;max-width:32em}
+.loja .pic{overflow:hidden}
+.loja .alta .pic{aspect-ratio:4/5}
+.loja .alta img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.loja .larga .pic{aspect-ratio:811/560}
+.loja .larga img{width:100%;height:100%;object-fit:cover}
+.dias{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:26px 0 30px;padding:20px 0;border-top:1px solid #3d362f;border-bottom:1px solid #3d362f;font-variant-numeric:tabular-nums}
+.dias dt{font:600 18px/1.3 "Eczar",serif;color:var(--kraft)}
+.dias dd{color:var(--creme)}
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gal figure{overflow:hidden;background:#ddd5ca;aspect-ratio:1/1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.gal figure:hover img{transform:scale(1.03)}
+.gal .ga{grid-column:1/-1;aspect-ratio:4/4.2}
+/* depoimentos */
+.dep .topo-dep{display:grid;gap:6px;margin-bottom:40px}
+.dep .topo-dep p{font-size:18px;color:var(--creme)}
+.dep .topo-dep p b{font:700 1.4em/1 "Eczar",serif;color:#fff}
+.qs{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.qs figure{border-top:2px solid rgba(246,235,221,.5);padding-top:24px}
+.qs blockquote{font:500 clamp(22px,4.6vw,32px)/1.32 "Eczar",serif;color:#fff}
+.qs .q2 blockquote{font-size:clamp(20px,4vw,26px)}
+.qs figcaption{margin-top:16px;font-size:15px;letter-spacing:.06em;color:var(--creme)}
+/* pedido */
+.pedido{background:var(--papel)}
+.pedido .g{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.pedido .g>*{min-width:0}
+.pedido .lado p{font-size:18px;color:var(--sub);max-width:28em}
+.pedido .lado .zap{margin-top:22px;font-size:16px;color:var(--sub)}
+.pedido .lado .zap a{color:var(--tinta);font-weight:600;text-underline-offset:4px}
+.comanda{background:var(--kraft);padding:28px var(--pad) 32px;margin:0 calc(var(--pad)*-1)}
+.comanda fieldset{border:0;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.comanda legend{font:600 22px/1.2 "Eczar",serif;margin-bottom:14px;padding:0}
+.comanda fieldset label{display:flex;align-items:center;padding:10px 14px;border:2px solid var(--tinta);border-radius:2px;font-weight:500;background:transparent;color:var(--tinta)}
+.comanda fieldset label:has(input[type=checkbox]:checked){background:var(--tinta);color:var(--creme)}
+.comanda label:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:2px}
+.comanda>label[for]{display:block;font-weight:600;margin-bottom:8px}
+.comanda input[type=text]{display:block;border:2px solid var(--tinta);border-radius:2px;background:var(--papel);color:var(--tinta);padding:10px 14px;margin-bottom:20px;font-family:inherit}
+.comanda input::placeholder{color:#6b5f55}
+.comanda [data-msg]{background:var(--papel);padding:18px 18px;margin-bottom:18px;border-top:2px dashed var(--tinta);border-bottom:2px dashed var(--tinta);font-size:16px;color:var(--tinta)}
+.comanda .bt{width:100%;background:var(--tinta);color:var(--creme)}
+.comanda .bt:hover{background:var(--mad2)}
+/* dúvidas */
+.duv .g{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.duv details{border-bottom:1px solid rgba(20,18,16,.28)}
+.duv details:first-child{border-top:1px solid rgba(20,18,16,.28)}
+.duv summary{font:600 21px/1.25 "Eczar",serif;padding:16px 0}
+.duv summary::after{color:var(--mad)}
+.duv details p{padding:0 0 20px;color:var(--sub);max-width:38em}
+.duv details a{color:var(--tinta);font-weight:600;text-underline-offset:4px}
+/* horário e endereço */
+.onde .g{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.onde .g>*{min-width:0}
+.rua{font:700 clamp(32px,7.4vw,66px)/1.04 "Eczar",serif;letter-spacing:-.015em;color:#fff;margin-bottom:14px;overflow-wrap:anywhere}
+.onde address{font-style:normal;color:var(--creme2);font-size:18px;margin-bottom:28px}
+.horas{list-style:none;padding:0;font-variant-numeric:tabular-nums}
+.horas li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #3d362f;font-size:18px;color:var(--creme)}
+.horas li b{font-weight:600}
+.horas li.fe{color:#a89c90}
+footer{background:var(--tinta);color:var(--creme2);border-top:1px solid #3d362f;padding:36px 0 120px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer a{color:var(--creme);text-underline-offset:4px}
+/* botão fixo do celular */
+.fixo{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;transform:translateY(180%);transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.fixo.on{transform:none}
+.fixo .bt{width:100%;box-shadow:0 10px 28px rgba(20,18,16,.35)}
+@media(min-width:700px){
+ :root{--pad:36px}
+ .itens{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
+ .i2,.i5,.nota-forno{grid-column:1/-1}
+ .i5{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+ .i5 .info{display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+ .gal{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(180px,22vw,300px)}
+ .gal figure{aspect-ratio:auto}
+ .gal .ga{grid-column:1/6;grid-row:1/3;aspect-ratio:auto}
+ .gal .gb{grid-column:6/9}.gal .gc{grid-column:9/13}.gal .gd{grid-column:6/10}.gal .ge{grid-column:10/13}
+ .qs{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+ .comanda{margin:0;padding:32px}
+ .comanda fieldset{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:960px){
+ .toldo nav{display:flex;gap:4px;margin-left:auto}
+ .toldo nav a{color:var(--creme2);text-decoration:none;font-size:15px;padding:12px 12px;min-height:44px;display:flex;align-items:center}
+ .toldo nav a:hover,.toldo nav a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px}
+ .abre{grid-template-columns:minmax(0,7fr) minmax(0,5fr);height:clamp(600px,calc(100svh - 64px),800px)}
+ .abre .pic{aspect-ratio:auto;height:100%}
+ .selo{left:auto;right:36px;bottom:36px}
+ .selo b{box-shadow:none}
+ .abre .tx{justify-content:space-between}
+ .abre .in{padding:clamp(40px,6vh,72px) 48px 32px;max-width:600px}
+ .abre h1{font-size:clamp(44px,4.4vw,68px)}
+ .base{padding:26px 48px}
+ section{padding:112px 0}
+ .cab{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;gap:40px;margin-bottom:56px}
+ .cab h2{margin:0}
+ .itens{grid-template-columns:repeat(12,minmax(0,1fr));gap:72px 32px}
+ .i1{grid-column:1/6}.i1 .pic{aspect-ratio:1/1.1}
+ .i2{grid-column:6/13}.i2 .pic{aspect-ratio:13/10}
+ .i3{grid-column:1/5}.i4{grid-column:5/9}
+ .nota-forno{grid-column:9/13;align-self:end}
+ .i5{grid-column:1/-1}
+ .i5 .info{padding:56px}
+ .frase{padding:140px 0}
+ .loja .g{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:40px}
+ .loja .alta{grid-column:1/6;grid-row:1/3}
+ .loja .alta .pic{aspect-ratio:auto;height:100%;min-height:640px}
+ .loja .tx{grid-column:7/13;align-self:start}
+ .loja .larga{grid-column:7/13;align-self:end}
+ .pedido .g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+ .duv .g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+ .onde .g{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:80px;align-items:end}
+ .fixo{display:none}
+ footer{padding-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fixo{transition:none}.item .pic img,.gal img{transition:none}}
+</style>
+</head>
+<body>
+<a class="pula" href="#vitrine">Pular para a vitrine</a>
+<header class="toldo">
+ <div class="wrap">
+  <a class="marca" href="#" aria-label="L.O.V Bakery, início"><b>LOV·BAKERY</b><small>Padaria artesanal</small></a>
+  <nav aria-label="Seções"><a href="#vitrine">Vitrine</a><a href="#loja">A loja</a><a href="#pedido">Pedido</a><a href="#onde">Horário</a></nav>
+  <a data-btn data-botao-topo class="bt cl" href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+ </div>
+</header>
+
+<main>
+<section class="abre" style="padding:0" aria-label="L.O.V Bakery">
+ <div class="foto">
+  <div class="pic"><img src="img/topo-croissant.jpg" alt="Croissant da L.O.V sobre o papel da casa, com o café no copo da padaria" width="1103" height="1300" fetchpriority="high"></div>
+  <p class="selo" data-abre="4"><b>4,7</b><span>no Google<br>300 avaliações</span></p>
+ </div>
+ <div class="tx">
+  <div class="in">
+   <h1 data-abre="0">Croissant, pão de fermentação natural e café no Jardim Brasil.</h1>
+   <p class="lede" data-abre="1">A L.O.V é a padaria artesanal da Alameda Brisolla, em Bauru. Escolha pela foto e mande o pedido pronto no WhatsApp.</p>
+   <div class="bts" data-abre="2" data-cta-topo>
+    <a data-btn class="bt" href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Pedir no WhatsApp</a>
+    <a data-btn class="bt ln" href="#vitrine">Ver a vitrine</a>
+   </div>
+  </div>
+  <div class="base" data-abre="3">
+   <p><b>Terça a sexta</b>das 8h às 19h</p>
+   <p><b>Sábado</b>das 8h às 13h</p>
+  </div>
+ </div>
+</section>
+
+<section class="vit" id="vitrine">
+ <div class="wrap">
+  <div class="cab">
+   <h2>Escolha pela foto. O pedido vai pronto.</h2>
+   <p>Cada botão abre o WhatsApp da padaria com a mensagem escrita. É só enviar e combinar a retirada.</p>
+  </div>
+  <div class="itens">
+   <article class="item i1">
+    <div data-entra="foto"><div class="pic"><img src="img/croissant.jpg" alt="Croissant dourado e folhado sobre o papel da L.O.V" width="1000" height="1100" loading="lazy"></div></div>
+    <div class="info"><h3>Croissant</h3><p>Folhado de verdade, para o café da manhã ou para levar no meio da tarde.</p>
+    <a data-btn class="bt" href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery%20e%20quero%20pedir%20croissant.%20Tem%20hoje%3F" target="_blank" rel="noopener">Pedir croissant</a></div>
+   </article>
+   <article class="item i2">
+    <div data-entra="foto"><div class="pic"><img src="img/pizza.jpg" alt="Pizza de calabresa e cebola servida na tábua de madeira" width="1200" height="1095" loading="lazy"></div></div>
+    <div class="info"><h3>Pizza de calabresa</h3><p>Calabresa, cebola e queijo na tábua, para dividir na mesa ou levar para casa.</p>
+    <a data-btn class="bt" href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery%20e%20quero%20pedir%20a%20pizza%20de%20calabresa.%20Tem%20hoje%3F" target="_blank" rel="noopener">Pedir pizza</a></div>
+   </article>
+   <article class="item i3">
+    <div data-entra="foto"><div class="pic"><img src="img/cappuccino.jpg" alt="Cappuccino no copo da L.O.V Bakery" width="794" height="1200" loading="lazy"></div></div>
+    <div class="info"><h3>Cappuccino</h3><p>Para sentar um pouco e acompanhar o croissant.</p>
+    <a data-btn class="bt" href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery%20e%20quero%20pedir%20um%20cappuccino.%20Qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir cappuccino</a></div>
+   </article>
+   <article class="item i4">
+    <div data-entra="foto"><div class="pic"><img src="img/cafe-levar.jpg" alt="Café no copo de papel da L.O.V Bakery" width="560" height="980" loading="lazy"></div></div>
+    <div class="info"><h3>Café para levar</h3><p>No copo da casa, para o caminho do trabalho.</p>
+    <a data-btn class="bt" href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery%20e%20quero%20pedir%20um%20caf%C3%A9%20para%20levar.%20Qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir café</a></div>
+   </article>
+   <div class="nota-forno">
+    <strong>O que sai muda com a fornada.</strong>
+    <p>Pães, salgados e doces variam a cada dia. Na dúvida, pergunte no WhatsApp o que tem hoje antes de sair de casa.</p>
+   </div>
+   <article class="item i5">
+    <div data-entra="foto"><div class="pic"><img src="img/chocolate.jpg" alt="Doce de chocolate com cobertura e crocante dourado, servido no prato" width="900" height="1100" loading="lazy"></div></div>
+    <div class="info"><h3>Doce de chocolate</h3><p>Para fechar o café com alguma coisa doce. Pergunte quais doces saíram hoje.</p>
+    <a data-btn class="bt cl" href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery%20e%20quero%20pedir%20o%20doce%20de%20chocolate.%20Tem%20hoje%3F" target="_blank" rel="noopener">Pedir doce</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="madeira frase" aria-label="A casa">
+ <div class="wrap">
+  <p data-palavras>Pão de fermentação natural, feito no próprio dia.</p>
+  <small>Padaria artesanal · Jardim Brasil · Bauru</small>
+ </div>
+</section>
+
+<section class="escuro loja" id="loja">
+ <div class="wrap g">
+  <div class="alta" data-entra="foto"><div class="pic"><img src="img/loja.jpg" alt="Entrada da L.O.V Bakery com toldo preto, placa pendurada e banquinhos na calçada" width="800" height="1200" loading="lazy"></div></div>
+  <div class="tx">
+   <h2>Um café rápido antes do trabalho, ou com calma no sábado</h2>
+   <p>A L.O.V fica na Alameda Dr. Octávio Pinheiro Brisolla, no Jardim Brasil. Escolha na vitrine e leve, ou fique para o café: tem mesa lá dentro e banquinho na calçada.</p>
+   <dl class="dias"><dt>Aberto</dt><dd>Terça a sexta, 8h às 19h · Sábado, 8h às 13h</dd><dt>Fechado</dt><dd>Segunda e domingo</dd></dl>
+   <a data-btn class="bt cl" href="https://maps.google.com/?cid=9654748587808101000" target="_blank" rel="noopener">Ver no mapa</a>
+  </div>
+  <div class="larga" data-entra="foto"><div class="pic"><img src="img/g-placa.jpg" alt="Placa da L.O.V Bakery pendurada no suporte de ferro" width="811" height="560" loading="lazy"></div></div>
+ </div>
+</section>
+
+<section class="galeria" id="galeria">
+ <div class="wrap">
+  <div class="cab"><h2>Para escolher com os olhos</h2><p>Um pouco do balcão e da fachada, antes de você passar por lá.</p></div>
+  <div class="gal">
+   <figure class="ga"><img src="img/g-fachada.jpg" alt="Fachada da L.O.V Bakery com o toldo de padaria artesanal" width="1120" height="1200" loading="lazy"></figure>
+   <figure class="gb"><img src="img/g-folhado.jpg" alt="Camadas do croissant de perto" width="600" height="640" loading="lazy"></figure>
+   <figure class="gc"><img src="img/g-borda.jpg" alt="Borda da pizza assada, com calabresa e queijo" width="663" height="737" loading="lazy"></figure>
+   <figure class="gd"><img src="img/g-copo.jpg" alt="Copo de café com a marca da L.O.V Bakery" width="760" height="520" loading="lazy"></figure>
+   <figure class="ge"><img src="img/g-tabua.jpg" alt="Outra pizza servida na tábua" width="860" height="590" loading="lazy"></figure>
+  </div>
+ </div>
+</section>
+
+<section class="madeira dep" id="avaliacoes">
+ <div class="wrap">
+  <div class="topo-dep"><h2>Quem deu 5 estrelas</h2><p><b>4,7</b> de nota, com 300 avaliações no Google.</p></div>
+  <div class="qs" data-entra="sobe">
+   <figure class="q1"><blockquote>“Ambiente acolhedor, atendentes prestativos e os melhores croissants de Bauru. Muitas opções, doces e salgadas, para tornar seu café da manhã, brunch ou lanche da noite num momento especial. Tudo feito com ingredientes de muita qualidade!”</blockquote><figcaption>Vanessa Z. · no Google</figcaption></figure>
+   <figure class="q2"><blockquote>“Os pães são muito bons, sempre que vamos à Bauru trazemos. Café também é muito bom. Atendimento e ambiente agradável.”</blockquote><figcaption>Cezar C. · no Google</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="pedido" id="pedido">
+ <div class="wrap g">
+  <div class="lado">
+   <h2>Monte o pedido e mande pelo WhatsApp</h2>
+   <p>Marque o que vai querer e, se precisar, escreva para quando é. A mensagem se escreve sozinha; é só enviar.</p>
+   <p class="zap">Prefere ligar ou escrever direto? <a href="https://wa.me/5514981520030" target="_blank" rel="noopener">(14) 98152-0030</a></p>
+  </div>
+  <form class="comanda" data-entra="sobe" data-pedido="5514981520030" data-oi="Oi! Vim pelo site da L.O.V Bakery e quero" data-verbo="pedir" data-vazio="fazer um pedido" data-fim="O que tem hoje e qual o valor?">
+   <fieldset><legend>O que vai hoje?</legend>
+    <label><input type="checkbox" value="pão de fermentação natural" checked>Pães</label>
+    <label><input type="checkbox" value="croissant">Croissant</label>
+    <label><input type="checkbox" value="pizza de calabresa">Pizza</label>
+    <label><input type="checkbox" value="cappuccino">Cappuccino</label>
+    <label><input type="checkbox" value="café para levar">Café</label>
+    <label><input type="checkbox" value="doces">Doces</label>
+   </fieldset>
+   <label for="det">Algum detalhe? (opcional)</label>
+   <input id="det" type="text" maxlength="160" placeholder="Para quando, para quantas pessoas">
+   <p data-msg aria-live="polite">Oi! Vim pelo site da L.O.V Bakery e quero pedir pão de fermentação natural. O que tem hoje e qual o valor?</p>
+   <a data-btn data-envia class="bt" href="https://wa.me/5514981520030" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+  </form>
+ </div>
+</section>
+
+<section class="duv" id="duvidas">
+ <div class="wrap g">
+  <h2>Antes de pedir</h2>
+  <div>
+   <details><summary>Como faço o pedido?</summary><p>Toque em pedir em qualquer item da vitrine, ou monte o pedido acima. O WhatsApp abre com a mensagem pronta para o (14) 98152-0030.</p></details>
+   <details><summary>Quanto custa?</summary><p>Os valores a gente passa pelo WhatsApp, junto com o que saiu na fornada do dia.</p></details>
+   <details><summary>Dá para comer aí?</summary><p>Dá. Tem mesa lá dentro e banquinho na calçada para um café rápido.</p></details>
+   <details><summary>Tem entrega?</summary><p>Pergunte no <a href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery.%20Voc%C3%AAs%20fazem%20entrega%3F" target="_blank" rel="noopener">WhatsApp</a>.</p></details>
+   <details><summary>Que dias abre?</summary><p>De terça a sexta, das 8h às 19h. Sábado, das 8h às 13h. Segunda e domingo fechado.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="escuro onde" id="onde">
+ <div class="wrap">
+  <h2>Onde fica e quando abre</h2>
+  <div class="g">
+   <div>
+    <p class="rua">Alameda Dr. Octávio Pinheiro Brisolla, 15 - 17</p>
+    <address>Jardim Brasil · Bauru - SP · 17012-191</address>
+    <a data-btn class="bt cl" href="https://maps.google.com/?cid=9654748587808101000" target="_blank" rel="noopener">Como chegar</a>
+   </div>
+   <ul class="horas">
+    <li class="fe"><span>Segunda</span><b>Fechado</b></li>
+    <li><span>Terça</span><b>08:00 – 19:00</b></li>
+    <li><span>Quarta</span><b>08:00 – 19:00</b></li>
+    <li><span>Quinta</span><b>08:00 – 19:00</b></li>
+    <li><span>Sexta</span><b>08:00 – 19:00</b></li>
+    <li><span>Sábado</span><b>08:00 – 13:00</b></li>
+    <li class="fe"><span>Domingo</span><b>Fechado</b></li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="marca" href="#" aria-label="L.O.V Bakery, voltar ao início"><b>LOV·BAKERY</b><small>Padaria artesanal</small></a>
+  <p>Bauru - SP · WhatsApp <a href="https://wa.me/5514981520030" target="_blank" rel="noopener">(14) 98152-0030</a></p>
+ </div>
+</footer>
+
+<div class="fixo" id="fx"><a data-btn class="bt" href="https://wa.me/5514981520030?text=Oi%21%20Vim%20pelo%20site%20da%20L.O.V%20Bakery%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a></div>
+<script>(function(){var f=document.getElementById('fx');function s(){f.classList.toggle('on',scrollY>700)}addEventListener('scroll',s,{passive:true});s()})()</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
